@@ -1,1 +1,296 @@
 
+// STUDYSPACE - MAIN JAVASCRIPT
+
+// Save and load information from the browser
+function loadData(key) {
+    return JSON.parse(localStorage.getItem(key) || "[]");
+}
+
+function saveData(key, data) {
+    localStorage.setItem(key, JSON.stringify(data));
+}
+
+// Safely display text entered by the user
+function makeText(tag, value) {
+    const element = document.createElement(tag);
+    element.textContent = value;
+    return element;
+}
+
+// STUDY NOTES
+let notes = loadData("studyspace-notes");
+
+function displayNotes() {
+    const list = document.getElementById("notes-list");
+    list.replaceChildren();
+
+    notes.forEach((note, index) => {
+        const card = document.createElement("article");
+        card.append(
+            makeText("h3", note.title),
+            makeText("p", note.content)
+        );
+
+        const remove = makeText("button", "Delete");
+        remove.addEventListener("click", () => {
+            notes.splice(index, 1);
+            saveData("studyspace-notes", notes);
+            displayNotes();
+        });
+
+        card.append(remove);
+        list.append(card);
+    });
+}
+
+document.getElementById("save-note").addEventListener("click", () => {
+    const title = document.getElementById("note-title").value.trim();
+    const content = document.getElementById("note-content").value.trim();
+
+    if (!title || !content) {
+        alert("Please enter a title and some notes.");
+        return;
+    }
+
+    notes.push({ title, content });
+    saveData("studyspace-notes", notes);
+
+    document.getElementById("note-title").value = "";
+    document.getElementById("note-content").value = "";
+
+    displayNotes();
+});
+
+// SUBJECT ORGANIZER
+let subjects = loadData("studyspace-subjects");
+
+function displaySubjects() {
+    const list = document.getElementById("subjects-list");
+    list.replaceChildren();
+
+    subjects.forEach((subject, index) => {
+        const item = makeText("li", subject);
+        const remove = makeText("button", "Delete");
+
+        remove.addEventListener("click", () => {
+            subjects.splice(index, 1);
+            saveData("studyspace-subjects", subjects);
+            displaySubjects();
+        });
+
+        item.append(" ", remove);
+        list.append(item);
+    });
+}
+
+document.getElementById("add-subject").addEventListener("click", () => {
+    const input = document.getElementById("subject-name");
+    const name = input.value.trim();
+
+    if (!name) return;
+
+    subjects.push(name);
+    saveData("studyspace-subjects", subjects);
+    input.value = "";
+    displaySubjects();
+});
+
+// TASK MANAGER
+let tasks = loadData("studyspace-tasks");
+
+function displayTasks() {
+    const list = document.getElementById("tasks-list");
+    list.replaceChildren();
+
+    tasks.forEach((task, index) => {
+        const item = document.createElement("li");
+        const label = makeText("span", task.name);
+
+        if (task.completed) {
+            label.style.textDecoration = "line-through";
+        }
+
+        const complete = makeText(
+            "button",
+            task.completed ? "Undo" : "Complete"
+        );
+
+        complete.addEventListener("click", () => {
+            tasks[index].completed = !tasks[index].completed;
+            saveData("studyspace-tasks", tasks);
+            displayTasks();
+        });
+
+        const remove = makeText("button", "Delete");
+        remove.addEventListener("click", () => {
+            tasks.splice(index, 1);
+            saveData("studyspace-tasks", tasks);
+            displayTasks();
+        });
+
+        item.append(label, " ", complete, " ", remove);
+        list.append(item);
+    });
+
+    updateProgress();
+}
+
+document.getElementById("add-task").addEventListener("click", () => {
+    const input = document.getElementById("task-name");
+    const name = input.value.trim();
+
+    if (!name) return;
+
+    tasks.push({ name, completed: false });
+    saveData("studyspace-tasks", tasks);
+    input.value = "";
+    displayTasks();
+});
+
+// TEST PLANNER
+let tests = loadData("studyspace-tests");
+
+function displayTests() {
+    const list = document.getElementById("tests-list");
+    list.replaceChildren();
+
+    tests.forEach((test, index) => {
+        const item = makeText(
+            "li",
+            `${test.name} — ${test.subject} — ${test.date}`
+        );
+
+        const remove = makeText("button", "Delete");
+        remove.addEventListener("click", () => {
+            tests.splice(index, 1);
+            saveData("studyspace-tests", tests);
+            displayTests();
+        });
+
+        item.append(" ", remove);
+        list.append(item);
+    });
+}
+
+document.getElementById("add-test").addEventListener("click", () => {
+    const name = document.getElementById("test-name").value.trim();
+    const subject = document.getElementById("test-subject").value.trim();
+    const date = document.getElementById("test-date").value;
+
+    if (!name || !subject || !date) {
+        alert("Please complete all test details.");
+        return;
+    }
+
+    tests.push({ name, subject, date });
+    saveData("studyspace-tests", tests);
+
+    document.getElementById("test-name").value = "";
+    document.getElementById("test-subject").value = "";
+    document.getElementById("test-date").value = "";
+
+    displayTests();
+});
+
+// FLASHCARDS
+let flashcards = loadData("studyspace-flashcards");
+
+function displayFlashcards() {
+    const list = document.getElementById("flashcards-list");
+    list.replaceChildren();
+
+    flashcards.forEach((card) => {
+        const container = document.createElement("article");
+        const question = makeText("h3", card.question);
+        const answer = makeText("p", card.answer);
+        answer.hidden = true;
+
+        const reveal = makeText("button", "Show Answer");
+        reveal.addEventListener("click", () => {
+            answer.hidden = !answer.hidden;
+            reveal.textContent = answer.hidden ? "Show Answer" : "Hide Answer";
+        });
+
+        container.append(question, reveal, answer);
+        list.append(container);
+    });
+}
+
+document.getElementById("add-flashcard").addEventListener("click", () => {
+    const question = document.getElementById("flash-question").value.trim();
+    const answer = document.getElementById("flash-answer").value.trim();
+
+    if (!question || !answer) {
+        alert("Please enter both sides of your flashcard.");
+        return;
+    }
+
+    flashcards.push({ question, answer });
+    saveData("studyspace-flashcards", flashcards);
+
+    document.getElementById("flash-question").value = "";
+    document.getElementById("flash-answer").value = "";
+
+    displayFlashcards();
+});
+
+// QUIZ QUESTIONS
+let quizQuestions = loadData("studyspace-quiz");
+
+function displayQuizQuestions() {
+    const list = document.getElementById("quiz-list");
+    list.replaceChildren();
+
+    quizQuestions.forEach((question, index) => {
+        const item = makeText("p", question.question);
+        const remove = makeText("button", "Delete");
+
+        remove.addEventListener("click", () => {
+            quizQuestions.splice(index, 1);
+            saveData("studyspace-quiz", quizQuestions);
+            displayQuizQuestions();
+        });
+
+        item.append(" ", remove);
+        list.append(item);
+    });
+}
+
+document.getElementById("add-quiz").addEventListener("click", () => {
+    const question = document.getElementById("quiz-question").value.trim();
+    const answer = document.getElementById("quiz-answer").value.trim();
+
+    if (!question || !answer) {
+        alert("Please enter a question and its answer.");
+        return;
+    }
+
+    quizQuestions.push({ question, answer });
+    saveData("studyspace-quiz", quizQuestions);
+
+    document.getElementById("quiz-question").value = "";
+    document.getElementById("quiz-answer").value = "";
+
+    displayQuizQuestions();
+});
+
+// PROGRESS TRACKING
+function updateProgress() {
+    const completed = tasks.filter(task => task.completed).length;
+    const total = tasks.length;
+
+    const summary = document.getElementById("progress-summary");
+
+    summary.textContent = total === 0
+        ? "You haven't added any tasks yet."
+        : `${completed} of ${total} tasks completed.`;
+}
+
+// LOAD SAVED INFORMATION
+displayNotes();
+displaySubjects();
+displayTasks();
+displayTests();
+displayFlashcards();
+displayQuizQuestions();
+
