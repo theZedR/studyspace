@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudySpace | Learn Freely</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>StudySpace.</h1>
+
+        <nav>
+            <a href="#home">Home</a>
+
+            <details class="menu">
+                <summary>Menu</summary>
+                <div class="menu-content">
+                    <strong>My Workspace</strong>
+                    <a href="#notes">Study Notes</a>
+                    <a href="#subjects">Subject Organizer</a>
+                    <a href="#tasks">Task Manager</a>
+                    <a href="#planner">Test Planner</a>
+
+                    <strong>Study Tools</strong>
+                    <a href="#flashcards">Flashcards</a>
+                    <a href="#quizzes">Quizzes</a>
+
+                    <strong>Practice Centre</strong>
+                    <a href="#practice">Practice Activities</a>
+
+                    <strong>Learning Support</strong>
+                    <a href="#support">Study Guides</a>
+                    <a href="#progress">Progress Tracking</a>
+                </div>
+            </details>
+
+            <a href="#about">About</a>
+        </nav>
+    </header>
+
+    <main id="home">
+        <section class="hero">
+            <p>YOUR SPACE TO LEARN AND GROW</p>
+            <h2>Make learning feel easier.</h2>
+            <p>Organize your studies, discover new ways to learn, and reach your goals.</p>
+            <a href="#workspace" class="start-button">Explore StudySpace</a>
+        </section>
+
+        <section id="workspace">
+            <h2>Your Learning Space</h2>
+            <p>Choose an area from the menu to get started.</p>
+
+            <div class="tools-container">
+                <article>
+                    <h3>My Workspace</h3>
+                    <p>Organize your subjects, notes, tasks, and tests.</p>
+                    <a href="#notes">Explore workspace</a>
+                </article>
+
+                <article>
+                    <h3>Study Tools</h3>
+                    <p>Review information and check your understanding.</p>
+                    <a href="#flashcards">Explore study tools</a>
+                </article>
+
+                <article>
+                    <h3>Practice Centre</h3>
+                    <p>Learn through different types of activities.</p>
+                    <a href="#practice">Start practising</a>
+                </article>
+
+                <article>
+                    <h3>Learning Support</h3>
+                    <p>Find helpful resources and track your progress.</p>
+                    <a href="#support">Get learning support</a>
+                </article>
+            </div>
+        </section>
+
+        <section id="notes">
+            <h2>Study Notes</h2>
+            <input id="note-title" placeholder="Note title">
+            <textarea id="note-content" placeholder="Write your notes here..."></textarea>
+            <button id="save-note">Save Note</button>
+            <div id="notes-list"></div>
+        </section>
+
+        <section id="subjects">
+            <h2>Subject Organizer</h2>
+            <input id="subject-name" placeholder="Enter a subject">
+            <button id="add-subject">Add Subject</button>
+            <ul id="subjects-list"></ul>
+        </section>
+
+        <section id="tasks">
+            <h2>Task Manager</h2>
+            <input id="task-name" placeholder="Enter an assignment or task">
+            <button id="add-task">Add Task</button>
+            <ul id="tasks-list"></ul>
+        </section>
+
+        <section id="planner">
+            <h2>Test Planner</h2>
+            <input id="test-name" placeholder="Test or exam name">
+            <input id="test-subject" placeholder="Subject">
+            <input id="test-date" type="date">
+            <button id="add-test">Add Test</button>
+            <ul id="tests-list"></ul>
+        </section>
+
+        <section id="flashcards">
+            <h2>Flashcards</h2>
+            <input id="flash-question" placeholder="Question or term">
+            <textarea id="flash-answer" placeholder="Answer or definition"></textarea>
+            <button id="add-flashcard">Create Flashcard</button>
+            <div id="flashcards-list"></div>
+        </section>
+
+        <section id="quizzes">
+            <h2>Quizzes</h2>
+            <p>Create your own questions and practise answering them.</p>
+            <input id="quiz-question" placeholder="Write a question">
+            <input id="quiz-answer" placeholder="Correct answer">
+            <button id="add-quiz">Add Question</button>
+            <div id="quiz-list"></div>
+        </section>
+
+        <section id="practice">
+            <h2>Practice Centre</h2>
+            <p>Choose a type of learning activity.</p>
+
+            <div class="tools-container">
+                <article><h3>Multiple Choice</h3><p>Choose the correct answer.</p></article>
+                <article><h3>True or False</h3><p>Decide whether a statement is correct.</p></article>
+                <article><h3>Fill in the Blanks</h3><p>Complete missing words.</p></article>
+                <article><h3>Matching</h3><p>Match terms with their meanings.</p></article>
+                <article><h3>Short Answers</h3><p>Explain concepts in your own words.</p></article>
+                <article><h3>Practice Exercises</h3><p>Work through practice questions.</p></article>
+            </div>
+        </section>
+
+        <section id="support">
+            <h2>Learning Support</h2>
+            <div class="tools-container">
+                <article><h3>Study Guides</h3><p>Helpful guides for learning different topics.</p></article>
+                <article><h3>Topic Summaries</h3><p>Review the main ideas of a topic.</p></article>
+                <article><h3>Revision Checklists</h3><p>Keep track of what you need to review.</p></article>
+            </div>
+        </section>
+
+        <section id="progress">
+            <h2>Progress Tracking</h2>
+            <p id="progress-summary">Your completed tasks will appear here.</p>
+        </section>
+
+        <section id="about">
+            <h2>Learning should be accessible to everyone.</h2>
+            <p>StudySpace is free for every student.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>StudySpace. Made for students, by students.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
